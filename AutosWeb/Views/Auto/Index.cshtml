@@ -1,0 +1,41 @@
+﻿@model IEnumerable<AutosWeb.Models.Auto>
+
+<h2>Vehículos Registrados</h2>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+
+<table class="table table-bordered">
+
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Placa</th>
+            <th>Marca</th>
+            <th>Modelo</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var auto in Model)
+        {
+            <tr>
+                <td>@auto.Id</td>
+                <td>@auto.Placa</td>
+                <td>@auto.Marca</td>
+                <td>@auto.Modelo</td>
+                <td>
+                    <td>
+                        @Html.ActionLink("Edit", "Edit", new { id = auto.Id }) |
+                        @Html.ActionLink("Details", "Details", new { id = auto.Id }) |
+                        @Html.ActionLink("Delete", "Delete", new { id = auto.Id })
+                    </td>
+                </td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>
